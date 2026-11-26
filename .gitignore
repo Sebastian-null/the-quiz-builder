@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Environment files (never commit secrets)
+.env
+.env.local
+
+# Build output
+dist/
+.next/
+out/
+
+# Misc
+.DS_Store
+*.log
+
+# Personal planning notes
+ROADMAP.md
