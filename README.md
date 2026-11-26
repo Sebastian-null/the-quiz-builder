@@ -289,7 +289,7 @@ The same rules are checked in the form (frontend) and in the API (backend).
 | Question text            | required, max 500 characters                            |
 | Boolean question         | correct answer (True or False) must be chosen           |
 | Input question           | correct answer is required, max 200 characters          |
-| Checkbox question        | 2–10 options, each with text, **at least one correct**  |
+| Checkbox question        | 2–10 different options, each with text, **at least one correct** |
 
 ---
 

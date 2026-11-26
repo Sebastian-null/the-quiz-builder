@@ -16,7 +16,7 @@ export function QuestionView({ question, number }: QuestionViewProps) {
   return (
     <li className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
       <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
-        <h2 className="font-semibold">
+        <h2 className="min-w-0 font-semibold wrap-anywhere">
           {number}. {question.text}
         </h2>
         <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-medium text-indigo-700">
@@ -45,7 +45,7 @@ export function QuestionView({ question, number }: QuestionViewProps) {
             placeholder="Short text answer"
             className="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm"
           />
-          <p className="text-sm text-slate-600">
+          <p className="text-sm text-slate-600 wrap-anywhere">
             Correct answer:{' '}
             <span className="font-medium text-green-700">{question.correctText}</span>
           </p>
@@ -82,7 +82,7 @@ function AnswerRow({ inputType, label, isCorrect }: AnswerRowProps) {
       }`}
     >
       <input type={inputType} checked={isCorrect} disabled readOnly className="h-4 w-4" />
-      <span className="flex-1 break-words">{label}</span>
+      <span className="min-w-0 flex-1 wrap-anywhere">{label}</span>
       {isCorrect && <span className="text-xs font-medium text-green-700">Correct</span>}
     </div>
   );

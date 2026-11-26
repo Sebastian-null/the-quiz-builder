@@ -1,6 +1,7 @@
 import { CreateQuizPayload, Quiz, QuizSummary } from './types';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
+// Remove a trailing "/" so we never request "http://localhost:4000//quizzes"
+const API_URL = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000').replace(/\/+$/, '');
 
 // Error with the HTTP status, so pages can react differently to 404, 400, etc.
 export class ApiError extends Error {
@@ -20,7 +21,8 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   try {
     response = await fetch(`${API_URL}${path}`, {
       ...options,
-      headers: { 'Content-Type': 'application/json', ...options.headers },
+      // Only requests with a body (POST) need to say that the body is JSON
+      headers: options.body ? { 'Content-Type': 'application/json' } : undefined,
     });
   } catch {
     // fetch only throws when the server can't be reached at all

@@ -70,7 +70,7 @@ export default function QuizDetailPage() {
         ← All quizzes
       </Link>
 
-      <h1 className="mt-2 mb-1 text-2xl font-bold break-words">{quiz.title}</h1>
+      <h1 className="mt-2 mb-1 text-2xl font-bold wrap-anywhere">{quiz.title}</h1>
       <p className="mb-6 text-sm text-slate-500">
         {quiz.questions.length} {quiz.questions.length === 1 ? 'question' : 'questions'}
       </p>

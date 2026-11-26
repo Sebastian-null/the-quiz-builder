@@ -64,17 +64,29 @@ const questionSchema = z
         }
       });
 
-      if (question.options.length < 2) {
-        ctx.addIssue({ code: 'custom', path: ['options'], message: 'Add at least 2 options' });
-      } else if (!question.options.some((option) => option.isCorrect)) {
-        ctx.addIssue({
-          code: 'custom',
-          path: ['options'],
-          message: 'Mark at least one option as correct',
-        });
+      const listError = getOptionsListError(question.options);
+      if (listError) {
+        ctx.addIssue({ code: 'custom', path: ['options'], message: listError });
       }
     }
   });
+
+/*
+ * Checks the options list as a whole. Used in two places:
+ * - in the schema above (blocks the submit)
+ * - in CheckboxOptionsEditor, to show the message live while the user edits
+ */
+export function getOptionsListError(options: OptionFormValues[]): string | undefined {
+  // "Apple" and " apple " count as the same option (empty ones have their own error)
+  const texts = options
+    .map((option) => option.text.trim().toLowerCase())
+    .filter((text) => text !== '');
+
+  if (options.length < 2) return 'Add at least 2 options';
+  if (new Set(texts).size !== texts.length) return 'Options must be different';
+  if (!options.some((option) => option.isCorrect)) return 'Mark at least one option as correct';
+  return undefined;
+}
 
 export const quizFormSchema = z.object({
   title: z.string().trim().min(1, 'Title is required').max(200, 'Max 200 characters'),
@@ -86,6 +98,7 @@ export const quizFormSchema = z.object({
 
 export type QuizFormValues = z.infer<typeof quizFormSchema>;
 export type QuestionFormValues = z.infer<typeof questionSchema>;
+type OptionFormValues = z.infer<typeof optionSchema>;
 
 export function createEmptyQuestion(): QuestionFormValues {
   return {
